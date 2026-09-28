@@ -1,7 +1,18 @@
+import { ConfigProvider, type ThemeConfig } from 'antd'
 import './App.css'
 
 function App() {
-  return <div>start</div>
+  const themeConfig: ThemeConfig = {
+    token: {
+      colorPrimary: '#0A0A0A',
+    },
+  }
+
+  return (
+    <ConfigProvider theme={themeConfig}>
+      <div>start</div>
+    </ConfigProvider>
+  )
 }
 
 export default App
