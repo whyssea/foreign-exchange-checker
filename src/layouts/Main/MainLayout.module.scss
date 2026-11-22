@@ -1,0 +1,16 @@
+.container {
+    box-sizing: border-box;
+    padding: 48px 32px;
+    width: 75%;
+    margin-inline: auto;
+
+    @media (width <= 768px) {
+        padding: 48px 24px;
+        width: 100%;
+        margin-inline: unset;
+    }
+
+    @media (width <= 375px) {
+        padding: 32px 16px;
+    }
+}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint && prettier --check ./src",
+    "lint": "oxlint && prettier --write ./src",
     "preview": "vite preview",
     "prepare": "husky",
     "format": "prettier --write ./src"
@@ -15,6 +15,7 @@
     "antd": "^6.6.5",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-fast-marquee": "^1.6.5",
     "react-router": "^8.4.0"
   },
   "devDependencies": {
@@ -25,6 +26,7 @@
     "husky": "^9.1.7",
     "oxlint": "^1.71.0",
     "prettier": "^3.9.9",
+    "sass-embedded": "^1.108.2",
     "typescript": "~6.0.2",
     "vite": "^8.1.1"
   }

@@ -1,0 +1,19 @@
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  padding: 24px;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  background: $lime500;
+  padding: 12px 16px;
+}
+
+.line-container {
+  flex: 1;
+}

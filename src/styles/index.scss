@@ -1,0 +1,15 @@
+@use './colors.scss';
+
+:root {
+  background-color: #0a0a0a;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+@font-face {
+  font-family: JetBrainsMono;
+  src: url('./assets/fonts/jetbrains-mono/jetbrains-mono-variable.ttf');
+}
