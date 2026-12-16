@@ -12,11 +12,15 @@
     "format": "prettier --write ./src"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "antd": "^6.6.5",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-fast-marquee": "^1.6.5",
-    "react-router": "^8.4.0"
+    "react-router": "^8.4.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",

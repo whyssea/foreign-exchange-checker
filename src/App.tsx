@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ConfigProvider, type ThemeConfig } from 'antd'
 import { Navigate, Route, Routes } from 'react-router'
 
@@ -6,6 +7,8 @@ import { ComparePage } from './pages/ComparePage'
 import { FavoritesPage } from './pages/FavoritesPage'
 import { HistoryPage } from './pages/HistoryPage'
 import { LogPage } from './pages/LogPage'
+
+const queryClient = new QueryClient()
 
 function App() {
   const themeConfig: ThemeConfig = {
@@ -30,17 +33,19 @@ function App() {
   }
 
   return (
-    <ConfigProvider theme={themeConfig}>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Navigate to="history" replace />} />
-          <Route path="history" element={<HistoryPage />}></Route>
-          <Route path="compare" element={<ComparePage />}></Route>
-          <Route path="favorites" element={<FavoritesPage />}></Route>
-          <Route path="log" element={<LogPage />}></Route>
-        </Route>
-      </Routes>
-    </ConfigProvider>
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider theme={themeConfig}>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Navigate to="history" replace />} />
+            <Route path="history" element={<HistoryPage />}></Route>
+            <Route path="compare" element={<ComparePage />}></Route>
+            <Route path="favorites" element={<FavoritesPage />}></Route>
+            <Route path="log" element={<LogPage />}></Route>
+          </Route>
+        </Routes>
+      </ConfigProvider>
+    </QueryClientProvider>
   )
 }
 

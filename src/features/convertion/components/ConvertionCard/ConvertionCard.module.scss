@@ -1,0 +1,14 @@
+.container {
+  background-color: $neutral600;
+  padding: 20px;
+  border: 1px solid $neutral500;
+  border-radius: 10px;
+  gap: 24px;
+  flex: 1;
+}
+
+.dropdown-container {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}

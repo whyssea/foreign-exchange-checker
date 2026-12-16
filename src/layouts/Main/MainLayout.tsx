@@ -1,18 +1,22 @@
-import { Tabs } from 'antd'
-import type { BaseTabsProps } from 'antd/es/tabs'
-import type { FC } from 'react'
+import { Badge, Tabs } from 'antd'
+import type { TabsProps } from 'antd/es/tabs'
+import { type FC } from 'react'
 import { Outlet, useNavigate, useParams } from 'react-router'
 
-import { Conversion } from '@/components/Conversion'
 import { Header } from '@/components/Header/Header'
+import { Convertion } from '@/features/convertion/components/Convertion/Convertion'
+import { getFavoritesCount, useFavoriteStore } from '@/stores/favorite'
+import { getLogsCount, useLogStore } from '@/stores/log'
 
 import styles from './MainLayout.module.scss'
 
 export const MainLayout: FC = () => {
   const navigate = useNavigate()
   const { source } = useParams()
+  const favoritesCount = useFavoriteStore(getFavoritesCount)
+  const logsCount = useLogStore(getLogsCount)
 
-  const tabs: BaseTabsProps['items'] = [
+  const tabs: TabsProps['items'] = [
     {
       key: 'history',
       label: 'HISTORY',
@@ -23,11 +27,19 @@ export const MainLayout: FC = () => {
     },
     {
       key: 'favorites',
-      label: 'FAVORITES',
+      label: (
+        <div>
+          FAVORITES <Badge count={favoritesCount} showZero />
+        </div>
+      ),
     },
     {
       key: 'log',
-      label: 'LOG',
+      label: (
+        <div>
+          LOGS <Badge count={logsCount} showZero />
+        </div>
+      ),
     },
   ]
 
@@ -35,7 +47,7 @@ export const MainLayout: FC = () => {
     <>
       <Header />
       <div className={styles.container}>
-        <Conversion />
+        <Convertion />
         <Tabs
           activeKey={source}
           items={tabs}
