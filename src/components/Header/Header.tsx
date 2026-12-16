@@ -1,6 +1,7 @@
 import { Badge } from 'antd'
 import type { FC } from 'react'
 import MarqueeModule from 'react-fast-marquee'
+
 import styles from './Header.module.scss'
 
 const Marquee = (MarqueeModule as any).default

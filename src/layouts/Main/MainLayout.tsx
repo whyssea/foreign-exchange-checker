@@ -1,9 +1,11 @@
-import type { FC } from 'react'
-import { Outlet, useNavigate, useParams } from 'react-router'
-import { Header } from '../../components/Header/Header'
-import { Conversion } from '../../components/Conversion'
 import { Tabs } from 'antd'
 import type { BaseTabsProps } from 'antd/es/tabs'
+import type { FC } from 'react'
+import { Outlet, useNavigate, useParams } from 'react-router'
+
+import { Conversion } from '@/components/Conversion'
+import { Header } from '@/components/Header/Header'
+
 import styles from './MainLayout.module.scss'
 
 export const MainLayout: FC = () => {

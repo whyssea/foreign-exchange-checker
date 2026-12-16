@@ -1,10 +1,11 @@
 import { ConfigProvider, type ThemeConfig } from 'antd'
-import { MainLayout } from './layouts/Main/MainLayout'
 import { Navigate, Route, Routes } from 'react-router'
-import { HistoryPage } from './pages/HistoryPage'
-import { LogPage } from './pages/LogPage'
+
+import { MainLayout } from './layouts/Main/MainLayout'
 import { ComparePage } from './pages/ComparePage'
 import { FavoritesPage } from './pages/FavoritesPage'
+import { HistoryPage } from './pages/HistoryPage'
+import { LogPage } from './pages/LogPage'
 
 function App() {
   const themeConfig: ThemeConfig = {
