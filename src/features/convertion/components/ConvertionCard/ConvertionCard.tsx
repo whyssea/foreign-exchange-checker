@@ -38,7 +38,8 @@ export const ConvertionCard: FC<Props> = ({ title, items, currency, amount, onCu
           onChange={handleChange}
           placement="bottomRight"
           showSearch={{
-            filterOption: (input, option) => (option?.label?.toString() ?? '').toLowerCase().includes(input.toLowerCase()),
+            filterOption: (input, option) =>
+              (option?.label?.toString() ?? '').toLowerCase().includes(input.toLowerCase()),
           }}
           allowClear
         />

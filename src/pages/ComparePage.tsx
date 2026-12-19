@@ -8,7 +8,7 @@ import { getRateKey } from '@/shared/utils'
 import type { Rate } from '@/types'
 
 export const ComparePage: FC = () => {
-  const [baseCurrency, setBaseCurrency] = useState('usd')
+  const [baseCurrency] = useState('usd')
 
   const { data } = useQuery<Rate[]>({
     queryKey: ['rates-by-base', baseCurrency],

@@ -5,7 +5,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import { MainLayout } from './layouts/Main/MainLayout'
 import { ComparePage } from './pages/ComparePage'
 import { FavoritesPage } from './pages/FavoritesPage'
-import { HistoryPage } from './pages/HistoryPage'
+import { HistoryPage } from './pages/HistoryPage/HistoryPage'
 import { LogPage } from './pages/LogPage'
 
 const queryClient = new QueryClient()
@@ -16,7 +16,11 @@ function App() {
       colorPrimary: '#0A0A0A',
       colorBgBase: '#0A0A0A',
       colorText: '#FFFFFF',
+      colorTextDescription: '#FFFFFF',
       fontFamily: 'JetBrainsMono,Roboto,sans-serif',
+      colorBgContainer: '#171719',
+      colorBorderSecondary: '#202022',
+      borderRadius: 10,
     },
     components: {
       Tabs: {
@@ -28,6 +32,11 @@ function App() {
       },
       Badge: {
         colorText: '#0A0A0A',
+      },
+      Segmented: {
+        itemColor: '#fff',
+        itemSelectedBg: '#2e2e2e',
+        trackBg: '#171719',
       },
     },
   }

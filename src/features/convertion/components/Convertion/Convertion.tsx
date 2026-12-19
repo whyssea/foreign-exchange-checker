@@ -5,6 +5,7 @@ import Text from 'antd/es/typography/Text'
 import Title from 'antd/es/typography/Title'
 import { type FC, useEffect, useState } from 'react'
 
+import { useCurrencytore } from '@/stores/currency'
 import { useFavoriteStore } from '@/stores/favorite'
 import { isFavorite } from '@/stores/favorite'
 import { useLogStore } from '@/stores/log'
@@ -15,14 +16,13 @@ import { ConvertionCard } from '../ConvertionCard/ConvertionCard'
 import styles from './Convertion.module.scss'
 
 export const Convertion: FC = () => {
-  const [baseCurrency, setBaseCurrency] = useState('')
-  const [quoteCurrency, setQuoteCurrency] = useState('')
+  const { base, setBase, quote, setQuote } = useCurrencytore()
   const [baseAmount, setBaseAmount] = useState('0')
   const [quoteAmount, setQuoteAmount] = useState('0')
   const [rate, setRate] = useState(0)
   const { toggleFavorite } = useFavoriteStore()
   const { addLog } = useLogStore()
-  const isFav = useFavoriteStore(isFavorite({ base: baseCurrency, quote: quoteCurrency, rate }))
+  const isFav = useFavoriteStore(isFavorite({ base, quote, rate }))
 
   const { data } = useQuery<CurrencySrc[]>({
     queryKey: ['currencies'],
@@ -30,9 +30,9 @@ export const Convertion: FC = () => {
   })
 
   const { data: covertionData } = useQuery<RateSrc>({
-    queryKey: ['convertion', baseCurrency, quoteCurrency],
-    queryFn: () => getRate(baseCurrency, quoteCurrency),
-    enabled: !!baseCurrency?.length && !!quoteCurrency?.length,
+    queryKey: ['convertion', base, quote],
+    queryFn: () => getRate(base, quote),
+    enabled: !!base?.length && !!quote?.length,
   })
 
   const dropdownItems = data?.map((currency) => ({
@@ -41,9 +41,9 @@ export const Convertion: FC = () => {
   }))
 
   const switchCurrencies = () => {
-    const oldBaseCurrency = baseCurrency
-    setBaseCurrency(quoteCurrency)
-    setQuoteCurrency(oldBaseCurrency)
+    const oldBase = base
+    setBase(quote)
+    setQuote(oldBase)
   }
 
   useEffect(() => {
@@ -76,8 +76,8 @@ export const Convertion: FC = () => {
     if (!covertionData?.rate) return
 
     toggleFavorite({
-      base: baseCurrency,
-      quote: quoteCurrency,
+      base: base,
+      quote: quote,
       rate: covertionData.rate,
     })
   }
@@ -87,8 +87,8 @@ export const Convertion: FC = () => {
 
     addLog({
       datetime: new Date().toISOString(),
-      base: baseCurrency,
-      quote: quoteCurrency,
+      base: base,
+      quote: quote,
       baseAmount,
       quoteAmount,
     })
@@ -103,25 +103,25 @@ export const Convertion: FC = () => {
         <ConvertionCard
           title="SEND"
           items={dropdownItems}
-          currency={baseCurrency}
+          currency={base}
           amount={baseAmount}
-          onCurrencyChange={setBaseCurrency}
+          onCurrencyChange={setBase}
           onAmountChange={onBaseAmountChange}
         />
         <Button onClick={switchCurrencies} icon={<SwapOutlined />}></Button>
         <ConvertionCard
           title="RECEIVE"
           items={dropdownItems}
-          currency={quoteCurrency}
+          currency={quote}
           amount={quoteAmount}
-          onCurrencyChange={setQuoteCurrency}
+          onCurrencyChange={setQuote}
           onAmountChange={onQuoteAmountChange}
         />
       </div>
       <div className={styles.bottomContainer}>
         {rate ? (
           <Text>
-            1 {baseCurrency} = {rate} {quoteCurrency}
+            1 {base} = {rate} {quote}
           </Text>
         ) : null}
         <div className={styles.buttonContainer}>

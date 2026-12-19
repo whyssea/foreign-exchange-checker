@@ -1,1 +1,2 @@
 export const BASE_URL = 'https://api.frankfurter.dev/v2'
+export const DATE_FORMAT = 'yyyy-MM-dd'

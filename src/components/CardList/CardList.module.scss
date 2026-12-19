@@ -1,25 +1,25 @@
 .container {
-    background-color: $neutral700;
-    border-radius: 10px;
-    border: 1px solid $neutral600;
-    padding: 20px;
+  background-color: $neutral700;
+  border-radius: 10px;
+  border: 1px solid $neutral600;
+  padding: 20px;
 }
 
 .text-container {
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .header-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
