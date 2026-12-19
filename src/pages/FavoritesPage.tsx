@@ -1,15 +1,19 @@
-import Text from 'antd/es/typography/Text'
 import type { FC } from 'react'
 
+import { CardList } from '@/components/CardList/CardList'
 import { FavoriteCard } from '@/components/FavoriteCard/FavoriteCard'
+import { getRateKey } from '@/shared/utils'
 import { useFavoriteStore } from '@/stores/favorite'
 
 export const FavoritesPage: FC = () => {
   const favorites = useFavoriteStore.getState().favorites
 
-  return favorites.length ? (
-    favorites.map((item) => <FavoriteCard key={`${item.base}-${item.quote}`} item={item} />)
-  ) : (
-    <Text>No favorites yet</Text>
+  return (
+    <CardList
+      items={favorites || []}
+      header="PINNED PAIRS"
+      countLabel="FAVORITES"
+      cardComponent={(item) => <FavoriteCard key={getRateKey(item.base, item.quote)} item={item} />}
+    />
   )
 }

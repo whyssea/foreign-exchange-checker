@@ -3,6 +3,7 @@ import { Button } from 'antd'
 import Text from 'antd/es/typography/Text'
 import type { FC } from 'react'
 
+import { Card } from '@/components/Card/Card'
 import { useFavoriteStore } from '@/stores/favorite'
 import type { Rate } from '@/types'
 
@@ -16,15 +17,18 @@ export const FavoriteCard: FC<Props> = ({ item }) => {
   const { toggleFavorite } = useFavoriteStore()
 
   return (
-    <div className={styles.card}>
-      <Text>
-        {item.base} → {item.quote}
-      </Text>
-
-      <div>
-        <Text>{item.rate}</Text>
-        <Button className={styles.button} onClick={() => toggleFavorite(item)} icon={<StarFilled />} />
-      </div>
-    </div>
+    <Card
+      header={
+        <Text>
+          {item.base} → {item.quote}
+        </Text>
+      }
+      body={
+        <>
+          <Text>{item.rate}</Text>
+          <Button className={styles.button} onClick={() => toggleFavorite(item)} icon={<StarFilled />} />
+        </>
+      }
+    />
   )
 }
